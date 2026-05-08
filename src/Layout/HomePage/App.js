@@ -13,7 +13,8 @@ const joinchat = async (userName) =>{
 
    try {
       await connection.start();
-      await connection.invoke("Send", message, userName);
+      await connection.invoke("JoinChat", userName);
+      console.log(`З підключенням ${userName}`);
    } catch (error) {
       console.log(error)
    }
@@ -26,7 +27,7 @@ function App()
 
      return(
         <div>
-           <HelloWindow />
+           <HelloWindow joinChat={joinchat}/>
         </div>
      );
 }
