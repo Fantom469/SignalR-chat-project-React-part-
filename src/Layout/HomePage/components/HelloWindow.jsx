@@ -1,5 +1,6 @@
 import { useState } from "react";
 import React from "react";
+import Content from "./Content";
 
 const HelloWindow = ({joinChat}) =>
 {
@@ -17,7 +18,7 @@ const onSubmit = () =>
             <h2 className="fw-bold fs-3 ">Вхід до чату</h2>
            
             <div className="form-floating col-2">
-  <input onchange={(e)=> setName(e.target.value) } type="text" className="form-control mb-3" id="floatingInput" placeholder="name" />
+  <input onChange={(e)=> setName(e.target.value) } type="text" className="form-control mb-3" id="floatingInput" placeholder="name" />
   <label for="floatingInput">Введіть ваше і'мя</label>
 </div>
             <div className="d-grid col-2">

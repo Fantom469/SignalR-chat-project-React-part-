@@ -1,36 +1,44 @@
-
-import React from "react";
 import Content from "./components/Content";
 import HelloWindow from "./components/HelloWindow";
 import { HubConnectionBuilder } from "@microsoft/signalr";
+import { useState } from "react";
 
-const joinchat = async (userName) =>{
-   
-   const connection = new HubConnectionBuilder()
-   .withUrl("http://localhost:5006/chat")
-   .build();
+function App() {
+    const [connection, setConnection] = useState(null);
+    const [messages, setMessages] = useState([]);
+    const [username, setUsername] = useState("");
 
+    const joinChat = async (userName) => {
+        const connection = new HubConnectionBuilder()
+            .withUrl("http://localhost:5006/chat")
+            .build();
 
-   try {
-      await connection.start();
-      await connection.invoke("JoinChat", userName);
-      console.log(`З підключенням ${userName}`);
-   } catch (error) {
-      console.log(error)
-   }
+        connection.on("ReciveJoin", (message) => {
+            setUsername(userName);
+            setMessages((prev) => [...prev, { username: "System", message }]);
+        });
 
-};
+        connection.on("Receive", (user, message) => {
+            setMessages((prev) => [...prev, { username: user, message }]);
+        });
 
+        try {
+            await connection.start();
+            setConnection(connection);
+            await connection.invoke("JoinChat", userName);
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
-function App()
-{
-
-     return(
+    return (
         <div>
-           <HelloWindow joinChat={joinchat}/>
+            {connection
+                ? (<Content messages={messages} userName={username}/>)
+                : (<HelloWindow joinChat={joinChat}/>)
+            }
         </div>
-     );
+    );
 }
-
 
 export default App;
