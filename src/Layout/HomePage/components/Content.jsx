@@ -1,7 +1,29 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import Message from "./Message";
 
-const Content = ({ messages, userName }) => {
+//Реулизовать отпраку сообщений
+const Content = ({ messages, userName, connection}) => {
+    const[message, setMessage] = useState("");
+    const inputRef = useRef();
+
+    const onSend = async () =>{
+    
+       if(!message.trim())
+        return;
+
+       try
+       {
+        
+              await connection.invoke("Send", userName, message);
+               setMessage("");
+              inputRef.current.value = "";
+             
+              
+       }
+       catch(error){
+            console.log("Send error",error);
+       }
+    };
     return (
         <div className="container d-flex justify-content-center align-items-center vh-100">
             <div className="w-100" style={{ maxWidth: "700px", height: "80vh" }}>
@@ -14,8 +36,8 @@ const Content = ({ messages, userName }) => {
                 </div>
 
                 <div className="input-group">
-                    <input type="text" className="form-control" placeholder="Введіть повідомлення..."/>
-                    <button className="btn btn-outline-secondary" type="button">
+                    <input onChange={(e)=> setMessage(e.target.value)} ref={inputRef} type="text" className="form-control" placeholder="Введіть повідомлення..."/>
+                    <button onClick={onSend} className="btn btn-outline-secondary" type="button">
                         Надіслати
                     </button>
                 </div>

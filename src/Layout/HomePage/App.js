@@ -7,6 +7,8 @@ function App() {
     const [connection, setConnection] = useState(null);
     const [messages, setMessages] = useState([]);
     const [username, setUsername] = useState("");
+   
+
 
     const joinChat = async (userName) => {
         const connection = new HubConnectionBuilder()
@@ -15,12 +17,13 @@ function App() {
 
         connection.on("ReciveJoin", (message) => {
             setUsername(userName);
-            setMessages((prev) => [...prev, { username: "System", message }]);
+            setMessages((prev) => [...prev, { username: username, message }]);
         });
 
         connection.on("Receive", (user, message) => {
             setMessages((prev) => [...prev, { username: user, message }]);
         });
+
 
         try {
             await connection.start();
@@ -31,10 +34,12 @@ function App() {
         }
     };
 
+    
+
     return (
         <div>
             {connection
-                ? (<Content messages={messages} userName={username}/>)
+                ? (<Content messages={messages} userName={username} connection={connection}/>)
                 : (<HelloWindow joinChat={joinChat}/>)
             }
         </div>
