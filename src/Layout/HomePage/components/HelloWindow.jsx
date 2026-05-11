@@ -14,7 +14,6 @@ const onSubmit = () =>
 
     return(
         <div className="d-flex flex-column mb-3 justify-content-center align-items-center vh-100">
-             
             <h2 className="fw-bold fs-3 ">Вхід до чату</h2>
            
             <div className="form-floating col-2">

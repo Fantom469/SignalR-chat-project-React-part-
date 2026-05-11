@@ -2,9 +2,12 @@ import React, { useRef, useState } from "react";
 import Message from "./Message";
 
 //Реулизовать отпраку сообщений
-const Content = ({ messages, userName, connection}) => {
+const Content = ({ messages, userName, connection, closeChat}) => {
     const[message, setMessage] = useState("");
     const inputRef = useRef();
+   
+     
+     
 
     const onSend = async () =>{
     
@@ -27,7 +30,7 @@ const Content = ({ messages, userName, connection}) => {
     return (
         <div className="container d-flex justify-content-center align-items-center vh-100">
             <div className="w-100" style={{ maxWidth: "700px", height: "80vh" }}>
-
+                 <button onClick={closeChat} type="button" className="btn-close  " aria-label="Close"></button>
                 <div className="border rounded-top p-3 bg-light overflow-auto"
                      style={{ height: "85%" }}>
                     {messages && messages.map((messageInfo, index) => (

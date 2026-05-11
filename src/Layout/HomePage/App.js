@@ -8,7 +8,12 @@ function App() {
     const [messages, setMessages] = useState([]);
     const [username, setUsername] = useState("");
    
-
+    const CloseChat = async () => {
+        await connection.stop();
+        setConnection(null);
+        setUsername("");
+        
+    };
 
     const joinChat = async (userName) => {
         const connection = new HubConnectionBuilder()
@@ -39,7 +44,7 @@ function App() {
     return (
         <div>
             {connection
-                ? (<Content messages={messages} userName={username} connection={connection}/>)
+                ? (<Content messages={messages} userName={username} connection={connection} closeChat={CloseChat}/>)
                 : (<HelloWindow joinChat={joinChat}/>)
             }
         </div>
